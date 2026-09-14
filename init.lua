@@ -919,8 +919,18 @@ require('lazy').setup({
   { -- Highlight, edit, and navigate code
     'nvim-treesitter/nvim-treesitter',
     lazy = false,
-    build = ':TSUpdate',
     branch = 'main',
+    -- Queries are symlinks into this plugin's repo, so they jump to the new
+    -- revision the moment lazy pulls it, while parsers are compiled artifacts
+    -- pinned at install time. If the two drift, every buffer of that filetype
+    -- dies with "Invalid node type". So the build hook must leave all parsers
+    -- matching the plugin's pins, which rules out the documented `:TSUpdate`:
+    -- it returns before its async install finishes, and `update()` asserts on
+    -- any parser missing parser-info/<lang>.revision, aborting the whole run.
+    build = function()
+      local nvim_treesitter = require('nvim-treesitter')
+      nvim_treesitter.install(nvim_treesitter.get_installed('parsers'), { force = true }):wait(600000)
+    end,
     -- [[ Configure Treesitter ]] See `:help nvim-treesitter-intro`
     config = function()
       local parsers = {
