@@ -772,7 +772,6 @@ require('lazy').setup({
         },
         opts = {},
       },
-      'fang2hou/blink-copilot',
     },
     --- @module 'blink.cmp'
     --- @type blink.cmp.Config
@@ -818,17 +817,11 @@ require('lazy').setup({
       },
 
       sources = {
-        default = { 'snippets', 'lsp', 'copilot', 'path' },
+        default = { 'snippets', 'lsp', 'path' },
         providers = {
           snippets = { score_offset = 500 },
           lsp = { score_offset = 400 },
           path = { score_offset = 300 },
-          copilot = {
-            name = 'copilot',
-            module = 'blink-copilot',
-            score_offset = 200,
-            async = true,
-          },
         },
       },
 

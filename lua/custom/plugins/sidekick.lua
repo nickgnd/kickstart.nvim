@@ -4,6 +4,7 @@ return {
   'folke/sidekick.nvim',
   opts = {
     debug = true,
+    nes = { enabled = false },
     cli = {
       mux = {
         -- Placeholder to satisfy sidekick's {tmux,zellij} validation at setup;
@@ -23,17 +24,6 @@ return {
     vim.schedule(function() require('sidekick.config').cli.mux.backend = 'herdr' end)
   end,
   keys = {
-    {
-      '<tab>',
-      function()
-        -- if there is a next edit, jump to it, otherwise apply it if any
-        if not require('sidekick').nes_jump_or_apply() then
-          return '<Tab>' -- fallback to normal tab
-        end
-      end,
-      expr = true,
-      desc = 'Goto/Apply Next Edit Suggestion',
-    },
     {
       '<leader>aa',
       function() require('sidekick.cli').toggle() end,
