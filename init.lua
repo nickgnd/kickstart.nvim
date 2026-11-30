@@ -908,8 +908,8 @@ require('lazy').setup({
     -- it returns before its async install finishes, and `update()` asserts on
     -- any parser missing parser-info/<lang>.revision, aborting the whole run.
     build = function()
-      local nvim_treesitter = require('nvim-treesitter')
-      nvim_treesitter.install(nvim_treesitter.get_installed('parsers'), { force = true }):wait(600000)
+      local nvim_treesitter = require 'nvim-treesitter'
+      nvim_treesitter.install(nvim_treesitter.get_installed 'parsers', { force = true }):wait(600000)
     end,
     -- [[ Configure Treesitter ]] See `:help nvim-treesitter-intro`
     config = function()
