@@ -84,3 +84,26 @@ Current baseline (GitHub compare `master...nickgnd:nico/nvim-kickstarter`):
 - Applied: `ec3f448` (mini.icons swap with devicons mock)
 - Applied: `f660e1f` (config picker `follow = true`)
 - Local cleanup: removed unused `lua/kickstart/plugins/neo-tree.lua` and its disabled require (replaced by snacks.explorer)
+
+## 2026-11-30 update: post-`f0a2108` review (through `4f379a4`)
+
+Upstream `master` tip reviewed: `4f379a4`. `upstream/lazy` has nothing new (tip `4b065ad`, already applied).
+
+| Upstream hash | Description | Relevant? | Risk | Notes |
+| --- | --- | --- | --- | --- |
+| bd5406e + 3711862 + edc6ed3 | Treesitter: check buffer validity before attaching | yes | low | Applied (`a6e3ba5`). Repro: `vim.treesitter.start` on a wiped buffer errors `Invalid buffer id` |
+| bd53f28 | lua_ls `library`: stop `vim.tbl_extend` overwriting runtime paths | yes | low | Applied (`a241e7b`). Our config had the bug: luv/busted replaced the config dir and site dir |
+| b01d052 | lua_ls `on_init`: cast settings to clear a diagnostic | no | n/a | Skipped: lua_ls reports no warning there in this setup |
+| 97ed8df + 845db23 + 0a035d6 + f7b845d | Gitsigns: merge configs, recommended keymaps on by default | partial | low | Applied (adapted, `da0c1f2`): added `ih`, `<leader>hq`, `<leader>hQ`, `<leader>tw` to `lua/kickstart/plugins/gitsigns.lua`. Kept `diffthis '@'` (upstream moved to `'~'`) |
+| 3a2194f | Call `mason-lspconfig.setup { automatic_enable = false }` | no | n/a | Not needed: mason-tool-installer reads mason-lspconfig's name mapping without setup. Used it to drop our `lsp_mason_map` (`a516fe5`) |
+| b1af659 | `ts_ls` -> `tsc` (TypeScript 7 native LSP) | later | mid | Deferred: `tsc` only attaches with TS >= 7 and there is no global `tsc`; keep `ts_ls` until projects move to TS 7 |
+| 14eb52d, 3a6511c, 216e06a, 80743df | Comments/formatting for the vim.pack `init.lua` layout | no | n/a | vim.pack-era layout |
+| f1de746, 7a3532a, 2954f35, ffe2ba0, 4f379a4 | README: forks, Alpine, Windows | no | n/a | Not applicable to a personal fork |
+| b84f0b7, 626c660 | CI action bumps | no | n/a | Not needed for a personal fork |
+
+### Execution log (2026-11-30)
+
+- Applied: `a6e3ba5` treesitter buffer check, `a241e7b` lua_ls library fix, `da0c1f2` gitsigns keymaps, `a516fe5` mason name mapping cleanup, `e49c247` stylua format of `init.lua`
+- Checked headless: startup with 0 error/deprecation messages; lua_ls + typos_lsp on Lua (library[1] = config dir); ts_ls and expert attach and answer hover; treesitter on lua/elixir/typescript; conform formats with `.stylua.toml`; opening a file with a missing parser and wiping it before the auto-install finishes no longer errors; Mason resolves the same 4 packages as before
+- Follow-up idea: stylua drift in `lua/custom/plugins/snacks.lua`, `nvim-tmux-navigator.lua`, `lua/custom/functions/code-companion-spinner.lua` (not part of this sync)
+- Still deferred: vim.pack migration
