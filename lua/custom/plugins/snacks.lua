@@ -95,9 +95,7 @@ return {
       actions = {
         -- Send picker selections directly to Sidekick's AI CLI tools with `Alt+a`
         -- https://github.com/folke/sidekick.nvim?tab=readme-ov-file#snacksnvim-picker-integrationz
-        sidekick_send = function(...)
-          return require('sidekick.cli.picker.snacks').send(...)
-        end,
+        sidekick_send = function(...) return require('sidekick.cli.picker.snacks').send(...) end,
       },
       win = {
         input = {
@@ -124,30 +122,22 @@ return {
     -- Picker - see :help `snacks-pickers-sources`
     {
       '<leader>sh',
-      function()
-        Snacks.picker.help()
-      end,
+      function() Snacks.picker.help() end,
       desc = '[S]earch [H]elp',
     },
     {
       '<leader>sk',
-      function()
-        Snacks.picker.keymaps()
-      end,
+      function() Snacks.picker.keymaps() end,
       desc = '[S]earch [K]eymaps',
     },
     {
       '<leader>s:',
-      function()
-        Snacks.picker.command_history()
-      end,
+      function() Snacks.picker.command_history() end,
       desc = '[S]earch [:]Command History',
     },
     {
       '<leader>e',
-      function()
-        Snacks.explorer()
-      end,
+      function() Snacks.explorer() end,
       desc = 'File Explorer',
     },
     {
@@ -195,125 +185,91 @@ return {
     },
     {
       '<leader>ss',
-      function()
-        Snacks.picker.pickers()
-      end,
+      function() Snacks.picker.pickers() end,
       desc = '[S]earch [S]elect Snacks',
     },
     {
       '<leader>sw',
-      function()
-        Snacks.picker.grep_word()
-      end,
+      function() Snacks.picker.grep_word() end,
       desc = '[S]earch current [W]ord',
       mode = { 'n', 'x' },
     },
     {
       '<leader>sg',
-      function()
-        Snacks.picker.grep()
-      end,
+      function() Snacks.picker.grep() end,
       desc = '[S]earch by [G]rep',
     },
     {
       '<leader>sd',
-      function()
-        Snacks.picker.diagnostics()
-      end,
+      function() Snacks.picker.diagnostics() end,
       desc = '[S]earch [D]iagnostics',
     },
     {
       '<leader>sr',
-      function()
-        Snacks.picker.resume()
-      end,
+      function() Snacks.picker.resume() end,
       desc = '[S]earch [R]esume',
     },
     {
       '<leader>s.',
-      function()
-        Snacks.picker.recent()
-      end,
+      function() Snacks.picker.recent() end,
       desc = '[S]earch Recent Files ("." for repeat)',
     },
     {
       '<leader>sm',
-      function()
-        Snacks.picker.marks()
-      end,
+      function() Snacks.picker.marks() end,
       desc = '[S]earch [M]arks',
     },
     {
       '<leader><leader>',
-      function()
-        Snacks.picker.buffers()
-      end,
+      function() Snacks.picker.buffers() end,
       desc = '[ ] Find existing buffers',
     },
     {
       '<leader>/',
-      function()
-        Snacks.picker.lines {}
-      end,
+      function() Snacks.picker.lines {} end,
       desc = '[/] Fuzzily search in current buffer',
     },
     {
       '<leader>s/',
-      function()
-        Snacks.picker.grep_buffers()
-      end,
+      function() Snacks.picker.grep_buffers() end,
       desc = '[S]earch [/] in Open Files',
     },
     -- Shortcut for searching your Neovim configuration files
     {
       '<leader>sn',
-      function()
-        Snacks.picker.files { cwd = vim.fn.stdpath 'config', follow = true }
-      end,
+      function() Snacks.picker.files { cwd = vim.fn.stdpath 'config', follow = true } end,
       desc = '[S]earch [N]eovim files',
     },
     -- Gh
     {
       '<leader>gi',
-      function()
-        Snacks.picker.gh_issue()
-      end,
+      function() Snacks.picker.gh_issue() end,
       desc = 'GitHub Issues (open)',
     },
     {
       '<leader>gI',
-      function()
-        Snacks.picker.gh_issue { state = 'all' }
-      end,
+      function() Snacks.picker.gh_issue { state = 'all' } end,
       desc = 'GitHub Issues (all)',
     },
     {
       '<leader>gp',
-      function()
-        Snacks.picker.gh_pr()
-      end,
+      function() Snacks.picker.gh_pr() end,
       desc = 'GitHub Pull Requests (open)',
     },
     {
       '<leader>gP',
-      function()
-        Snacks.picker.gh_pr { state = 'all' }
-      end,
+      function() Snacks.picker.gh_pr { state = 'all' } end,
       desc = 'GitHub Pull Requests (all)',
     },
     -- Scratch
     {
       '<leader>.',
-      function()
-        Snacks.scratch()
-      end,
+      function() Snacks.scratch() end,
       desc = 'Toggle Scratch Buffer',
     },
     {
       '<leader>S',
-      function()
-        Snacks.scratch.select()
-      end,
+      function() Snacks.scratch.select() end,
       desc = 'Select Scratch Buffer',
     },
   },

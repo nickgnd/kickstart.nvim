@@ -7,9 +7,7 @@ local word = { h = 'left', j = 'down', k = 'up', l = 'right' }
 
 -- Hand focus to the herdr pane in direction `key`, if we're inside herdr.
 local function herdr_focus(key)
-  if vim.env.HERDR_PANE_ID or vim.env.HERDR_SOCKET_PATH then
-    vim.fn.system({ 'herdr', 'pane', 'focus', '--direction', word[key], '--current' })
-  end
+  if vim.env.HERDR_PANE_ID or vim.env.HERDR_SOCKET_PATH then vim.fn.system { 'herdr', 'pane', 'focus', '--direction', word[key], '--current' } end
 end
 
 -- Is a floating window flush against the screen edge in direction `key`?
@@ -47,9 +45,7 @@ local function nav(key)
   end
   local before = vim.fn.winnr()
   vim.cmd('wincmd ' .. key)
-  if vim.fn.winnr() == before then
-    herdr_focus(key)
-  end
+  if vim.fn.winnr() == before then herdr_focus(key) end
 end
 
 -- Terminal mode: leave terminal-insert first, then navigate.
@@ -69,15 +65,15 @@ return {
     'TmuxNavigatorProcessList',
   },
   keys = {
-    { mode = 'n', '<c-h>', function() nav('h') end, desc = 'Nav split/pane left' },
-    { mode = 'n', '<c-j>', function() nav('j') end, desc = 'Nav split/pane down' },
-    { mode = 'n', '<c-k>', function() nav('k') end, desc = 'Nav split/pane up' },
-    { mode = 'n', '<c-l>', function() nav('l') end, desc = 'Nav split/pane right' },
+    { mode = 'n', '<c-h>', function() nav 'h' end, desc = 'Nav split/pane left' },
+    { mode = 'n', '<c-j>', function() nav 'j' end, desc = 'Nav split/pane down' },
+    { mode = 'n', '<c-k>', function() nav 'k' end, desc = 'Nav split/pane up' },
+    { mode = 'n', '<c-l>', function() nav 'l' end, desc = 'Nav split/pane right' },
     { mode = 'n', '<c-\\>', '<cmd>TmuxNavigatePrevious<cr>', desc = 'Nav previous (tmux)' },
-    { mode = 't', '<c-h>', function() tnav('h') end, desc = 'Nav split/pane left' },
-    { mode = 't', '<c-j>', function() tnav('j') end, desc = 'Nav split/pane down' },
-    { mode = 't', '<c-k>', function() tnav('k') end, desc = 'Nav split/pane up' },
-    { mode = 't', '<c-l>', function() tnav('l') end, desc = 'Nav split/pane right' },
+    { mode = 't', '<c-h>', function() tnav 'h' end, desc = 'Nav split/pane left' },
+    { mode = 't', '<c-j>', function() tnav 'j' end, desc = 'Nav split/pane down' },
+    { mode = 't', '<c-k>', function() tnav 'k' end, desc = 'Nav split/pane up' },
+    { mode = 't', '<c-l>', function() tnav 'l' end, desc = 'Nav split/pane right' },
   },
   init = function()
     -- Disable default mappings; we define our own above.
