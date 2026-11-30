@@ -654,17 +654,7 @@ require('lazy').setup({
       --
       -- You can add other tools here that you want Mason to install
       -- for you, so that they are available from within Neovim.
-      local ensure_installed = {}
-      local mason_registry = require 'mason-registry'
-      local lsp_mason_map = {
-        lua_ls = 'lua-language-server',
-        ts_ls = 'typescript-language-server',
-        typos_lsp = 'typos-lsp',
-      }
-      for server_name in pairs(servers.mason or {}) do
-        local package_name = lsp_mason_map[server_name] or server_name
-        if pcall(mason_registry.get_package, package_name) then table.insert(ensure_installed, package_name) end
-      end
+      local ensure_installed = vim.tbl_keys(servers.mason)
       vim.list_extend(ensure_installed, {
         'stylua', -- Used to format Lua code
       })
