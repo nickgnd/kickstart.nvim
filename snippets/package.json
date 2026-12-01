@@ -1,0 +1,22 @@
+{
+	"name": "nico-vscode-snippets",
+	"engines": {
+		"vscode": "^1.11.0"
+	},
+	"contributes": {
+		"snippets": [
+			{
+				"language": [
+					"elixir"
+				],
+				"path": "./elixir.json"
+			},
+			{
+				"language": [
+					"markdown"
+				],
+				"path": "./markdown.json"
+			}
+		]
+	}
+}

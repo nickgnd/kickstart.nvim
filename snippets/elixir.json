@@ -1,0 +1,57 @@
+{
+  "inpsect":{
+    "prefix":"lin",
+    "body":"IO.inspect($1, label: \"$1\")",
+    "description":"IO.inspect with label."
+  },
+  "inpsectSelectedText":{
+    "prefix":"sin",
+    "body":"IO.inspect($TM_SELECTED_TEXT, label: \"${TM_SELECTED_TEXT/(.*)/${1:/upcase}/}$0\")",
+    "description":"IO.inspect with selected text as label."
+  },
+  "pipeInspect":{
+    "prefix":"pin",
+    "body":"|> IO.inspect(label: \"$1\")",
+    "description":"IO.inspect with selected text as label."
+  },
+  "pipeInspectWithFileReference":{
+    "prefix":"pinf",
+    "body":"|> IO.inspect(label: \"$TM_FILEPATH:$TM_LINE_NUMBER$0\")",
+    "description":"IO.inspect with selected text as label."
+  },
+  "inspectFromClipboard":{
+    "prefix":"cin",
+    "body":"IO.inspect($CLIPBOARD, label: \"${CLIPBOARD/(.*)/${1:/upcase}/}$0\")",
+    "description":"IO.inspect clipboard content."
+  },
+  "tagThis":{
+    "prefix":"this",
+    "body":"@tag :this$0",
+    "description":"Add `@tag :this` for testing purposes"
+  },
+  "insertMap":{
+    "prefix":"m",
+    "body":"%{$1: $1$0}",
+    "description":"Insert map with double cursor both for key and value`"
+  },
+  "fastElixirMap":{
+    "prefix":"k",
+    "body":"$1: $1$0",
+    "description":"Fast map creation using the key as value as well `%{foo: foo}`"
+  },
+  "insertLabel":{
+    "prefix":"l",
+    "body":"label: \"$1\"",
+    "description":"insert `label` option to use in IO.inspect"
+  },
+  "insertInfinityOptions":{
+    "prefix":"inf",
+    "body":"limit: :infinity, printable_limit: :infinity$0",
+    "description":"configure IO.inspect to show EVERYTIHNG"
+  },
+  "pipeFile":{
+    "prefix":"pf",
+    "body":"|> Jason.encode!() |> then(& File.write!(\"./output_$CURRENT_SECONDS_UNIX.json$0\", &1))",
+    "description":"Serialize the content into JSON file (assuming that Jason installed and content serializable)."
+  }
+}

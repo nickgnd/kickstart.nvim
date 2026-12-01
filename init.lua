@@ -751,8 +751,8 @@ require('lazy').setup({
               -- ls.log.set_loglevel 'info'
               -- Load `friendly-snippets`
               require('luasnip.loaders.from_vscode').lazy_load()
-              -- And custom snippets used in VSCode
-              require('luasnip.loaders.from_vscode').lazy_load { paths = { '~/dotfiles/vscode/snippets' } }
+              -- And my own snippets, also linked into VS Code
+              require('luasnip.loaders.from_vscode').lazy_load { paths = { vim.fn.stdpath 'config' .. '/snippets' } }
               -- ls.log.open()
             end,
           },

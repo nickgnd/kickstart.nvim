@@ -1,0 +1,7 @@
+{
+  "detailsToggle": {
+    "prefix": "details",
+    "body": "<details>\n  <summary>$1</summary>\n  $0\n</details>",
+    "description": "Insert a details+summary expandable content."
+  }
+}
