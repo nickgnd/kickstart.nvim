@@ -121,5 +121,5 @@ Upstream `master` tip reviewed: `4f379a4`. `upstream/lazy` has nothing new (tip 
 - Replaced deprecated `vim.hl.on_yank()` with `vim.hl.hl_op()`: this config now needs Neovim >= 0.13
 - Extended the `<Esc>` mapping to clear multicursors (`<C-l>` is used for split navigation)
 - Checked headless on 0.13: Lua, Elixir and TypeScript get LSP, treesitter and indentation with no startup messages
-- Follow-up: LuaSnip uses `vim.F.if_nil` (removed in 0.15); try a plugin update
+- Follow-up: LuaSnip v2.5.0 uses `vim.F.if_nil` (removed in 0.15). Wait for a later release that includes `e2b7972`; needed before Neovim 0.15
 - Still deferred: vim.pack migration
