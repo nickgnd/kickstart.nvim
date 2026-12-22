@@ -340,6 +340,11 @@ require('lazy').setup({
         { '<leader>t', group = '[T]oggle / [T]est' },
         { '<leader>h', group = 'Git [H]unk', mode = { 'n', 'v' } }, -- Enable gitsigns recommended keymaps first
         { 'gr', group = 'LSP Actions', mode = { 'n' } },
+        -- Built-in multicursor keys, missing from which-key's presets
+        { 'zq', desc = 'Add cursors at every {motion}', mode = { 'n', 'x' } },
+        { 'gQ', desc = 'Restore cursors' },
+        { ']C', desc = 'Next cursor' },
+        { '[C', desc = 'Previous cursor' },
       },
     },
   },
