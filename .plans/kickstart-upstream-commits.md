@@ -1,6 +1,6 @@
 # Kickstart upstream review (since 2d541c4)
 
-Last updated: 2026-07-02
+Last updated: 2026-12-22
 
 | Hash | Link | Description | Relevant? | Risk | Category | Notes |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -106,4 +106,20 @@ Upstream `master` tip reviewed: `4f379a4`. `upstream/lazy` has nothing new (tip 
 - Applied: `a6e3ba5` treesitter buffer check, `a241e7b` lua_ls library fix, `da0c1f2` gitsigns keymaps, `a516fe5` mason name mapping cleanup, `e49c247` stylua format of `init.lua`
 - Checked headless: startup with 0 error/deprecation messages; lua_ls + typos_lsp on Lua (library[1] = config dir); ts_ls and expert attach and answer hover; treesitter on lua/elixir/typescript; conform formats with `.stylua.toml`; opening a file with a missing parser and wiping it before the auto-install finishes no longer errors; Mason resolves the same 4 packages as before
 - Follow-up idea: stylua drift in `lua/custom/plugins/snacks.lua`, `nvim-tmux-navigator.lua`, `lua/custom/functions/code-companion-spinner.lua` (not part of this sync)
+- Still deferred: vim.pack migration
+
+## 2026-12-22 update: post-`4f379a4` review (through `33f589f`) + Neovim 0.13
+
+| Upstream hash | Description | Relevant? | Risk | Notes |
+| --- | --- | --- | --- | --- |
+| 222a040 (via 33f589f) | Treesitter: set `indentexpr` on the original buffer | yes | low | Already in our config (`vim.bo[buf].indentexpr`) |
+| [PR #2191](https://github.com/nvim-lua/kickstart.nvim/pull/2191) (open) | Move default `<C-L>` behavior to `<C-c>`, drop the `<Esc>` mapping | partial | low | Adapted: `<Esc>` keeps clearing search highlights and now also clears extra cursors |
+
+### Execution log (2026-12-22)
+
+- Upgraded Neovim 0.12.6 -> 0.13.0 (Homebrew)
+- Replaced deprecated `vim.hl.on_yank()` with `vim.hl.hl_op()`: this config now needs Neovim >= 0.13
+- Extended the `<Esc>` mapping to clear multicursors (`<C-l>` is used for split navigation)
+- Checked headless on 0.13: Lua, Elixir and TypeScript get LSP, treesitter and indentation with no startup messages
+- Follow-up: LuaSnip uses `vim.F.if_nil` (removed in 0.15); try a plugin update
 - Still deferred: vim.pack migration
